@@ -29,7 +29,7 @@ public class PaymentController {
 
     // 1️⃣ CREATE ORDER
     @PostMapping("/create-order")
-    public Payment createOrder(@valid @RequestBody Payment paymentRequest) throws Exception {
+    public Payment createOrder(@RequestBody Payment paymentRequest) throws Exception {
 
         RazorpayClient client = new RazorpayClient(keyId, keySecret);
 
