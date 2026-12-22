@@ -1,30 +1,38 @@
 package com.example.payment.entity;
 
 import jakarta.persistence.*;
+import jakarta.validation.constraints.*;
 
 @Entity
-@Table(name = "payments")  // table name in DB
+@Table(name = "payments")
 public class Payment {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long id;  // DB primary key
+    private Long id;
+
+    @NotBlank(message = "Name is required and cannot be empty")
+    @Size(min = 2, max = 50, message = "Name must be between 2 and 50 characters")
+    @Pattern(
+        regexp = "^[a-zA-Z]+(\\s[a-zA-Z]+)*$", 
+        message = "Name can only contain letters and single spaces between words"
+    )
+    @Column(nullable = false, length = 50)
+    private String userName;
 
     @Column(nullable = false)
-    private String userName;  // User entered name
+    private String orderId;
+
+    private String paymentId;
+
+    @Min(value = 1, message = "Donation amount must be at least ₹1")
+    @Max(value = 10000, message = "Donation amount cannot exceed ₹10,000")
+    @Column(nullable = false)
+    private int amount;
 
     @Column(nullable = false)
-    private String orderId;   // Razorpay orderId
+    private String status;
 
-    private String paymentId; // Razorpay paymentId (may be null initially)
-
-    @Column(nullable = false)
-    private int amount;       // Donation amount
-
-    @Column(nullable = false)
-    private String status;    // CREATED / SUCCESS / FAILED
-
-    // ✅ Getters and Setters
     public Long getId() {
         return id;
     }
@@ -73,4 +81,3 @@ public class Payment {
         this.status = status;
     }
 }
-
