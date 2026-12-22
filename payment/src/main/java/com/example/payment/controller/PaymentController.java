@@ -7,10 +7,7 @@ import org.json.JSONObject;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.http.ResponseEntity;
-import org.springframework.validation.FieldError;
-import org.springframework.web.bind.MethodArgumentNotValidException;
-import org.springframework.web.bind.annotation.ExceptionHandler;
-import jakarta.validation.Valid;
+
 
 
 import java.util.List;
@@ -100,16 +97,6 @@ public class PaymentController {
         paymentService.deleteAllPayments();
         return "All users deleted successfully";
     }
-// FOR EXCEPTIONS 
-@ExceptionHandler(MethodArgumentNotValidException.class)
-public ResponseEntity<String> handleValidationExceptions(MethodArgumentNotValidException ex) {
-    for (FieldError error : ex.getBindingResult().getFieldErrors()) {
-        if ("userName".equals(error.getField())) {
-            return ResponseEntity.badRequest().body("Please enter characters only");
-        }
-    }
-    return ResponseEntity.badRequest().body("Invalid input provided");
-}
     
     
 }
