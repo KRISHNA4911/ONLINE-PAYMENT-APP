@@ -6,6 +6,11 @@ import com.razorpay.RazorpayClient;
 import org.json.JSONObject;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.http.ResponseEntity;
+import org.springframework.validation.FieldError;
+import org.springframework.web.bind.MethodArgumentNotValidException;
+import org.springframework.web.bind.annotation.ExceptionHandler;
+
 
 import java.util.List;
 
@@ -26,7 +31,7 @@ public class PaymentController {
 
     // 1️⃣ CREATE ORDER
     @PostMapping("/create-order")
-    public Payment createOrder(@RequestBody Payment paymentRequest) throws Exception {
+    public Payment createOrder(@valid @RequestBody Payment paymentRequest) throws Exception {
 
         RazorpayClient client = new RazorpayClient(keyId, keySecret);
 
@@ -94,6 +99,18 @@ public class PaymentController {
         paymentService.deleteAllPayments();
         return "All users deleted successfully";
     }
+// FOR EXCEPTIONS 
+@ExceptionHandler(MethodArgumentNotValidException.class)
+public ResponseEntity<String> handleValidationExceptions(MethodArgumentNotValidException ex) {
+    for (FieldError error : ex.getBindingResult().getFieldErrors()) {
+        if ("userName".equals(error.getField())) {
+            return ResponseEntity.badRequest().body("Please enter characters only");
+        }
+    }
+    return ResponseEntity.badRequest().body("Invalid input provided");
+}
+    
+    
 }
 
 
