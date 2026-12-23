@@ -188,6 +188,7 @@
         const nameInput = document.getElementById("userName").value.trim();
         const amountInput = document.getElementById("amount").value.trim();
         const amount = Number(amountInput);
+        const namePattern = /^[a-zA-Z]+(\s[a-zA-Z]+){0,2}$/;
 
         // 1. If BOTH are empty
         if (nameInput === "" && amountInput === "") {
@@ -200,6 +201,11 @@
             alert("Please enter your name");
             return;
         }
+        // 2b. Validate Name format (alphabets and up to two spaces only)
+    if (!namePattern.test(nameInput)) {
+        alert("Please enter alphabets only (with up to two spaces)");
+        return;
+    }
 
         // 3. If Amount is empty, not a number, or out of range (1-10k)
         if (amountInput === "" || isNaN(amount) || amount < 1 || amount > 10000) {
